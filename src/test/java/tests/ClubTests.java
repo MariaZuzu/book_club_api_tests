@@ -18,6 +18,7 @@ import org.junit.jupiter.api.Test;
 import static com.codeborne.selenide.Condition.disappear;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
+import static org.assertj.core.api.Assertions.assertThat;
 
 @Feature("Клубы")
 public class ClubTests extends TestBase {
@@ -66,7 +67,7 @@ public class ClubTests extends TestBase {
             "Ответ сравнивается с отправленными полями; владелец клуба совпадает с id пользователя.")
     @DisplayName("[API] Создание клуба")
     @Severity(SeverityLevel.CRITICAL)
-    public void createClub_byApiTest() {
+    public void createClubByApiTest() {
         String bookTitle = "API Club " + faker.book().title();
         String bookAuthors = faker.book().author();
         Integer publicationYear = 2020;
@@ -95,12 +96,12 @@ public class ClubTests extends TestBase {
         ClubModel createdClub = api.clubs.createClub(accessToken, createClubBody);
 
         // assertions
-        org.assertj.core.api.Assertions.assertThat(createdClub.bookTitle()).isEqualTo(bookTitle);
-        org.assertj.core.api.Assertions.assertThat(createdClub.bookAuthors()).isEqualTo(bookAuthors);
-        org.assertj.core.api.Assertions.assertThat(createdClub.publicationYear()).isEqualTo(publicationYear);
-        org.assertj.core.api.Assertions.assertThat(createdClub.description()).isEqualTo(description);
-        org.assertj.core.api.Assertions.assertThat(createdClub.telegramChatLink()).isEqualTo(telegramChatLink);
-        org.assertj.core.api.Assertions.assertThat(createdClub.owner()).isEqualTo(registrationResponse.id());
+        assertThat(createdClub.bookTitle()).isEqualTo(bookTitle);
+        assertThat(createdClub.bookAuthors()).isEqualTo(bookAuthors);
+        assertThat(createdClub.publicationYear()).isEqualTo(publicationYear);
+        assertThat(createdClub.description()).isEqualTo(description);
+        assertThat(createdClub.telegramChatLink()).isEqualTo(telegramChatLink);
+        assertThat(createdClub.owner()).isEqualTo(registrationResponse.id());
     }
 
     @Test
