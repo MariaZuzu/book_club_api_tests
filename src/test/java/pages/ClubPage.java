@@ -12,6 +12,10 @@ public class ClubPage extends BasePage {
     private final SelenideElement clubContent = element(".club-content");
     private final SelenideElement leaveButton = $(".leave-btn");
     private final SelenideElement error = $(".error");
+    private final SelenideElement noReviews = $(".no-reviews");
+
+    private static final String EMPTY_REVIEWS_MESSAGE =
+            "Пока нет отзывов. Будьте первым, кто поделится впечатлениями!";
 
     @Step("[UI] Открытие страницы клуба по id: {clubId}")
     public ClubPage openPageById(String clubId) {
@@ -42,6 +46,12 @@ public class ClubPage extends BasePage {
     @Step("Проверить, что в карточке клуба виден фрагмент текста отзыва: {snippet}")
     public ClubPage checkReviewSnippetVisible(String snippet) {
         clubContent.shouldHave(text(snippet));
+        return this;
+    }
+
+    @Step("[UI] Проверить, что отзывов у клуба нет и показано пустое состояние")
+    public ClubPage checkEmptyReviewsMessage() {
+        noReviews.shouldHave(text(EMPTY_REVIEWS_MESSAGE));
         return this;
     }
 }

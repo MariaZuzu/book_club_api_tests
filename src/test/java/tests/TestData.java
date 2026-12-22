@@ -17,14 +17,11 @@ public class TestData {
             EXPECTED_ERROR_INVALID_REFRESH_TOKEN = "something text",
             EXPECTED_ERROR_VALID_TOKEN = "Token is invalid",
             EXPECTED_ERROR_WRONG_TOKEN_TYPE = "Token has wrong type",
-            EXPECTED_ERROR_TOKEN_IS_BLACKLISTED = "Token is blacklisted",
-            EXPECTED_TOKEN_NOT_VALID_CODE = "token_not_valid",
-            EXPECTED_UNAUTHORIZED_ERROR = "Authentication credentials were not provided.";
+            EXPECTED_TOKEN_NOT_VALID_CODE = "token_not_valid";
 
     public static final String LOGIN_ID = "2";
     public static final String LOGIN_USERNAME = "user8";
     public static final String LOGIN_PASSWORD = "user8";
-    public static final String LOGIN_WRONG_PASSWORD = "qaguru1234";
 
     public static Faker faker = new Faker();
 

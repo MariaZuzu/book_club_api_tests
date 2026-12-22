@@ -15,9 +15,7 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static com.codeborne.selenide.Condition.disappear;
-import static com.codeborne.selenide.Selectors.byText;
-import static com.codeborne.selenide.Selenide.*;
+import static io.qameta.allure.Allure.step;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Feature("Клубы")
@@ -28,7 +26,6 @@ public class ClubTests extends TestBase {
 
     @BeforeEach
     public void prepareTestData() {
-        // оставляем генерацию данных в тесте, чтобы каждый запуск был с новыми пользователями
         username = faker.name().firstName();
         password = "12345";
     }
@@ -56,8 +53,7 @@ public class ClubTests extends TestBase {
             "После подтверждения выхода отображается сообщение о невозможности покинуть клуб.")
     @DisplayName("[API] Владелец клуба не может покинуть клуб (расширения JUnit)")
     @Severity(SeverityLevel.NORMAL)
-//    @WithNewUser
-//    @WithNewClub
+
     public void cantLeaveClubAsOwnerTest_with_extensions (){
         clubPage.assertOwnerCannotLeaveClub();
     }
@@ -74,17 +70,14 @@ public class ClubTests extends TestBase {
         String description = faker.lorem().sentence();
         String telegramChatLink = "https://t.me/qa_guru_" + faker.internet().uuid();
 
-        // register user
         RegistrationBodyModel registrationData = new RegistrationBodyModel(username, password);
         SuccessfulRegistrationResponseModel registrationResponse = api.registrationApiClient.registerUser(registrationData);
 
-        // login user
         LoginBodyModel loginData = new LoginBodyModel(username, password);
         SuccessfulLoginResponseModel loginResponse = api.loginApiClient.loginUser(loginData);
 
         String accessToken = loginResponse.access();
 
-        // create club by API
         CreateClubBodyModel createClubBody = new CreateClubBodyModel(
                 bookTitle,
                 bookAuthors,
@@ -95,113 +88,18 @@ public class ClubTests extends TestBase {
 
         ClubModel createdClub = api.clubs.createClub(accessToken, createClubBody);
 
-        // assertions
-        assertThat(createdClub.bookTitle()).isEqualTo(bookTitle);
-        assertThat(createdClub.bookAuthors()).isEqualTo(bookAuthors);
-        assertThat(createdClub.publicationYear()).isEqualTo(publicationYear);
-        assertThat(createdClub.description()).isEqualTo(description);
-        assertThat(createdClub.telegramChatLink()).isEqualTo(telegramChatLink);
-        assertThat(createdClub.owner()).isEqualTo(registrationResponse.id());
-    }
-
-    @Test
-    @Disabled
-    @Description("Черновик: регистрация/логин по API, создание клуба через UI, открытие клуба и проверка запрета выхода. Тест отключён.")
-    @DisplayName("[API] Администратор не может покинуть клуб (через API логин) — отключён")
-    @Severity(SeverityLevel.MINOR)
-    public void cantLeaveClubAsAdminTest_with_login_by_api(){
-        // register user
-        RegistrationBodyModel registrationData = new RegistrationBodyModel(username, password);
-        SuccessfulRegistrationResponseModel registrationResponse = api.registrationApiClient.registerUser(registrationData);
-        // login user
-        LoginBodyModel loginData = new LoginBodyModel(username, password);
-        SuccessfulLoginResponseModel loginResponse = api.loginApiClient.loginUser(loginData);
-
-        String accessToken = loginResponse.access();
-        String refreshToken = loginResponse.refresh();
-
-        String localStorageAuthBody = """
-                {
-                  "user": {
-                    "id": %d,
-                    "username": "%s",
-                    "firstName": "%s",
-                    "lastName": "%s",
-                    "email": "%s",
-                    "remoteAddr": "%s"
-                  },
-                  "accessToken": "%s",
-                  "refreshToken": "%s",
-                  "isAuthenticated": true
-                }
-                """.formatted(
-                registrationResponse.id(),
-                registrationResponse.username(),
-                registrationResponse.firstName(),
-                registrationResponse.lastName(),
-                registrationResponse.email(),
-                registrationResponse.remoteAddr(),
-                accessToken,
-                refreshToken
-        );
-
-        open("/favicon.ico");
-        localStorage().setItem("book_club_auth", localStorageAuthBody);
-//        open("/");
-
-        // create club
-        // todo create test for navigation from Main page to Create club page
-        open("https://book-club.qa.guru/clubs/create");
-//        $("[data-testid=create-club-link]").click();
-        $("#bookTitle").setValue(username);
-        $("#bookAuthors").setValue(username);
-        $("#publicationYear").setValue("2020");
-        $("#description").setValue(username);
-        $("#telegramChatLink").setValue("https://t.me/qa_guru" + username).pressEnter();
-
-        // open club
-        $(".clubs-list").$(byText(username))
-                .parent().parent().$(".open-btn").click();
-
-        $(".clubs-list").$(byText(username))
-                .parent().parent().$(".open-btn").click();
-
-        clubPage.assertOwnerCannotLeaveClub();
-    }
-
-    @Test
-    @Disabled
-    @Description("Черновик: регистрация через UI, создание клуба без вызовов API регистрации, проверка запрета выхода. Тест отключён.")
-    @DisplayName("[API] Администратор не может покинуть клуб (без API) — отключён")
-    @Severity(SeverityLevel.MINOR)
-    public void cantLeaveClubAsAdminTest_without_api(){
-        // register user
-        open("https://book-club.qa.guru/signup");
-        $("[data-testid=username-input]").setValue(username);
-        $("[data-testid=password-input]").setValue(password);
-        $("[data-testid=confirm-password-input]").setValue(password).pressEnter();
-        $("[data-testid=signup-button]").should(disappear);
-
-//        // login user
-//        $("[data-testid=username-input]").setValue(username);
-//        $("[data-testid=password-input]").setValue(password).pressEnter();
-//        $("[data-testid=signin-button]").should(disappear);
-
-        // create club
-        // todo create test for navigation from Main page to Create club page
-        // open("https://book-club.qa.guru/clubs/create");
-        $("[data-testid=create-club-link]").click();
-        $("#bookTitle").setValue(username);
-        $("#bookAuthors").setValue(username);
-        $("#publicationYear").setValue("2020");
-        $("#description").setValue(username);
-        $("#telegramChatLink").setValue("https://t.me/qa_guru" + username).pressEnter();
-
-        // open club
-        $(".clubs-list").$(byText(username))
-                .parent().parent().$(".open-btn").click();
-
-        clubPage.assertOwnerCannotLeaveClub();
+        step("Проверка, что bookTitle совпадает с отправленным", () ->
+        assertThat(createdClub.bookTitle()).isEqualTo(bookTitle));
+        step("Проверка, что bookAuthors совпадает с отправленным", () ->
+        assertThat(createdClub.bookAuthors()).isEqualTo(bookAuthors));
+        step("Проверка, что publicationYear совпадает с отправленным", () ->
+        assertThat(createdClub.publicationYear()).isEqualTo(publicationYear));
+        step("Проверка, что description совпадает с отправленным", () ->
+        assertThat(createdClub.description()).isEqualTo(description));
+        step("Проверка, что telegramChatLink совпадает с отправленным", () ->
+        assertThat(createdClub.telegramChatLink()).isEqualTo(telegramChatLink));
+        step("Проверка, что владелец клуба совпадает с id зарегистрированного пользователя", () ->
+        assertThat(createdClub.owner()).isEqualTo(registrationResponse.id()));
     }
 
 }
