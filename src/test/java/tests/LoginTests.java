@@ -17,7 +17,6 @@ public class LoginTests extends TestBase {
 
     @BeforeEach
     public void prepareTestData() {
-        // оставляем генерацию данных в тесте, чтобы каждый запуск был с новыми пользователями
         username = "user_" + System.currentTimeMillis();
         password = "pass_" + System.currentTimeMillis();
     }

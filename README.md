@@ -1,5 +1,5 @@
 # Проект по автоматизации тестирования API для сайта [book-club.qa.guru](https://book-club.qa.guru/)
-<p align="center"><a href="https://book-club.qa.guru/"><img src="/logo.svg" align="center"  height="150"  alt="book-club.qa.guru"/></a></p>
+<p align="center"><a href="https://book-club.qa.guru/"><img src="/logo/QA-Guru-Logo-White-Temp.svg" align="center"  height="150"  alt="book-club.qa.guru"/></a></p>
 
 > book-club.qa.guru - сервис, предоставляющий публичный API для практики тестирования и разработки
 

@@ -11,7 +11,6 @@ import models.login.SuccessfulLoginResponseModel;
 import models.registration.RegistrationBodyModel;
 import models.registration.SuccessfulRegistrationResponseModel;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -45,17 +44,6 @@ public class ClubTests extends TestBase {
         clubPage.openPageById(clubId)
                 .pressLeaveClubButton()
                 .assertOwnerCannotLeaveClub();
-    }
-
-    @Test
-    @Disabled("Требуются расширения @WithNewUser / @WithNewClub; без них страница и сессия не подготовлены.")
-    @Description("Проверка UI при уже подготовленной странице клуба (данные задаются расширениями JUnit). " +
-            "После подтверждения выхода отображается сообщение о невозможности покинуть клуб.")
-    @DisplayName("[API] Владелец клуба не может покинуть клуб (расширения JUnit)")
-    @Severity(SeverityLevel.NORMAL)
-
-    public void cantLeaveClubAsOwnerTest_with_extensions (){
-        clubPage.assertOwnerCannotLeaveClub();
     }
 
     @Test
