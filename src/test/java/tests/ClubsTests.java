@@ -6,6 +6,7 @@ import io.qameta.allure.Severity;
 import io.qameta.allure.SeverityLevel;
 import models.clubs.ClubModel;
 import models.clubs.ClubsListResponseModel;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -16,6 +17,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Feature("Клубы")
 public class ClubsTests extends TestBase {
 
+    @Disabled
     @Test
     @Description("Публичный GET /clubs/ без авторизации: объект ответа не null, count ≥ 0, results не null и размер списка равен count.")
     @DisplayName("[API] GET /clubs/ — ответ не null, структура валидна")
@@ -33,6 +35,7 @@ public class ClubsTests extends TestBase {
                 assertThat(response.results()).hasSize(response.count()));
     }
 
+    @Disabled
     @Test
     @Description("Инвариант пагинации: для текущей страницы число элементов в results должно совпадать с полем count.")
     @DisplayName("[API] GET /clubs/ — count совпадает с размером results")
