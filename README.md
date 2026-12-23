@@ -49,6 +49,20 @@
 
 ## Тестовое покрытие:
 
+### Регистрация пользователя
+🔎 Проверка успешной регистрации
+🔎 Проверка негативных сценариев
+
+### Авторизация пользователя
+🔎 Проверка успешной авторизации
+🔎 Проверка негативных сценариев
+
+### Клубы
+🔎 Проверка различных сценариев валидации при создании клуба
+
+### Отзывы клуба
+🔎 Проверка различных сценариев: создание, отображение, удаление
+
 <a id="localrun"></a>
 
 ## Локальный запуск тестов
@@ -60,80 +74,80 @@ gradle clean test
 
 <a id="remoterun"></a>
 
-[//]: # (## Запуск тестов в [Jenkins]&#40;https://jenkins.autotests.cloud/job/C24-tarabne-reqres_api_tests/&#41;)
+## Запуск тестов в [Jenkins](https://jenkins.qa.guru/job/zuuma2317_bookclub_api_tests/)
 
-[//]: # (Для запуска тестов в Jenkins нужно нажать на кнопку Build Now в соответствующей сборке)
+Для запуска тестов в Jenkins нужно нажать на кнопку Build Now в соответствующей сборке
 
-[//]: # ()
-[//]: # (<p align="center">)
 
-[//]: # (<img src="images/screenshots/screen1.png">)
+<p align="center">
 
-[//]: # (</p>)
+<img src="images/screenshots/screen1.png">
 
-[//]: # ()
-[//]: # (<a id="report"></a>)
+</p>
 
-[//]: # ()
-[//]: # (## [Allure отчёт]&#40;https://jenkins.autotests.cloud/job/C24-tarabne-reqres_api_tests/allure/&#41;)
 
-[//]: # (### Графики)
+<a id="report"></a>
 
-[//]: # ()
-[//]: # (<p align="center">)
 
-[//]: # (<img src="images/screenshots/screen2.png">)
+## [Allure отчёт](https://jenkins.qa.guru/job/zuuma2317_bookclub_api_tests/3/allure/#)
 
-[//]: # (</p>)
+### Графики
 
-[//]: # ()
-[//]: # (### Тесты)
 
-[//]: # ()
-[//]: # (<p align="center">)
+<p align="center">
 
-[//]: # (<img src="images/screenshots/screen3.png">)
+<img src="images/screenshots/screen2.png">
 
-[//]: # (</p>)
+</p>
 
-[//]: # ()
-[//]: # (<a id="testops"></a>)
 
-[//]: # ()
-[//]: # (## Интеграция с [Allure TestOps]&#40;https://allure.autotests.cloud/project/4207/test-cases&#41;)
+### Тесты
 
-[//]: # ()
-[//]: # (<p align="center">)
 
-[//]: # (<img src="images/screenshots/screen4.png">)
+<p align="center">
 
-[//]: # (</p>)
+<img src="images/screenshots/screen3.png">
 
-[//]: # ()
-[//]: # (<a id="jira"></a>)
+</p>
 
-[//]: # ()
-[//]: # (## Интеграция с [Jira]&#40;https://jira.autotests.cloud/browse/HOMEWORK-1209&#41;)
 
-[//]: # ()
-[//]: # (<p align="center">)
+<a id="testops"></a>
 
-[//]: # (<img src="images/screenshots/screen5.png">)
 
-[//]: # (</p>)
+## Интеграция с [Allure TestOps](https://allure.qa.guru/project/5485/test-cases?treeId=10713)
 
-[//]: # ()
-[//]: # (<a id="telegram"></a>)
 
-[//]: # ()
-[//]: # (## Уведомление в Telegram)
+<p align="center">
 
-[//]: # ()
-[//]: # (По результатам каждого прогона тестов в Jenkins отправляется сообщение в Telegram. Сообщение содержит информацию о прогоне, а также диаграмму со статистикой прохождения тестов.)
+<img src="images/screenshots/screen4.png">
 
-[//]: # ()
-[//]: # (<p align="center">)
+</p>
 
-[//]: # (<img src="images/screenshots/screen6.png" width="400">)
 
-[//]: # (</p>)
+<a id="jira"></a>
+
+
+## Интеграция с [Jira](https://jira.qa.guru/browse/MUL-111)
+
+
+<p align="center">
+
+<img src="images/screenshots/screen5.png">
+
+</p>
+
+
+<a id="telegram"></a>
+
+
+## Уведомление в Telegram
+
+
+По результатам каждого прогона тестов в Jenkins отправляется сообщение в Telegram. Сообщение содержит информацию о прогоне, а также диаграмму со статистикой прохождения тестов.
+
+
+<p align="center">
+
+<img src="images/screenshots/screen6.png" width="400">
+
+</p>
