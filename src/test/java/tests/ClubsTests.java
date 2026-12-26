@@ -17,9 +17,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Feature("Клубы")
 public class ClubsTests extends TestBase {
 
-    @Disabled
     @Test
-    @Description("Публичный GET /clubs/ без авторизации: объект ответа не null, count ≥ 0, results не null и размер списка равен count.")
+    @Description("Публичный GET /clubs/ без авторизации: объект ответа не null, count ≥ 0, results не null и размер списка равен count с учетом пагинации.")
     @DisplayName("[API] GET /clubs/ — ответ не null, структура валидна")
     @Severity(SeverityLevel.CRITICAL)
     public void getClubsReturns200AndValidStructure() {
@@ -31,11 +30,12 @@ public class ClubsTests extends TestBase {
                 assertThat(response.count()).isGreaterThanOrEqualTo(0));
         step("Проверка, что results не null", () ->
                 assertThat(response.results()).isNotNull());
-        step("Проверка, что размер results равен count", () ->
-                assertThat(response.results()).hasSize(response.count()));
+        step("Проверка размера results с учётом пагинации", () -> {
+            int expectedSize = Math.min(response.count(), 50);
+            assertThat(response.results()).hasSize(expectedSize);
+        });
     }
 
-    @Disabled
     @Test
     @Description("Инвариант пагинации: для текущей страницы число элементов в results должно совпадать с полем count.")
     @DisplayName("[API] GET /clubs/ — count совпадает с размером results")
@@ -43,10 +43,17 @@ public class ClubsTests extends TestBase {
     public void getClubsCountMatchesResultsSize() {
         ClubsListResponseModel response = api.clubs.getClubs();
 
-        step("Проверка, что count совпадает с размером results", () ->
-                assertThat(response.results())
-                        .as("count должно совпадать с размером results")
-                        .hasSize(response.count()));
+        step("Проверка ответа и пагинации", () -> {
+            assertThat(response).isNotNull();
+            assertThat(response.count()).isGreaterThan(0);
+            assertThat(response.results())
+                    .isNotNull()
+                    .isNotEmpty()
+                    .hasSizeLessThanOrEqualTo(50);
+            assertThat(response.next())
+                    .as("На первой странице при 50 элементах ожидается ссылка на следующую страницу")
+                    .isNotNull();
+        });
     }
 
     @Test

@@ -97,10 +97,9 @@ public class ReviewUiTests extends TestBase {
     @Test
     @DisplayName("Просмотр списка отзывов под существующим пользователем")
     public void reviewsListDisplayOnClubPageOldUserTest() {
-        username = "MashaMasha26";
-        password = "MashaMasha2026";
 
-        SuccessfulLoginResponseModel loginResponse = api.loginApiClient.loginUser(new LoginBodyModel(username, password));
+        SuccessfulLoginResponseModel loginResponse = api.loginApiClient
+                .loginUser(new LoginBodyModel(TestData.USER_USERNAME, TestData.USER_PASSWORD));
         String accessToken = loginResponse.access();
 
         ClubReviewListModel getClubReviewList = api.clubs.getClubReviewList(2, 1, 10, accessToken);

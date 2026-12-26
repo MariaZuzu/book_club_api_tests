@@ -11,7 +11,6 @@ import models.login.SuccessfulLoginResponseModel;
 import models.registration.RegistrationBodyModel;
 import models.registration.SuccessfulRegistrationResponseModel;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -26,7 +25,8 @@ public class ClubTests extends TestBase {
 
     @BeforeEach
     public void prepareTestData() {
-        username = faker.name().firstName();
+        username = faker.name().firstName() + System.currentTimeMillis();
+//        username = faker.name().firstName();
         password = "12345";
     }
 
@@ -47,14 +47,13 @@ public class ClubTests extends TestBase {
                 .assertOwnerCannotLeaveClub();
     }
 
-    @Disabled
     @Test
     @Description("После регистрации пользователя и получения access-токена вызывается POST создания клуба. " +
             "Ответ сравнивается с отправленными полями; владелец клуба совпадает с id пользователя.")
     @DisplayName("[API] Создание клуба")
     @Severity(SeverityLevel.CRITICAL)
     public void createClubByApiTest() {
-        String bookTitle = "API Club " + faker.book().title();
+        String bookTitle = "API Club " + faker.book().title() + " #" + faker.internet().uuid().substring(0, 6);
         String bookAuthors = faker.book().author();
         Integer publicationYear = 2020;
         String description = faker.lorem().sentence();

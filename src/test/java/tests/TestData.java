@@ -22,15 +22,15 @@ public class TestData {
     public static final String LOGIN_ID = "2";
     public static final String LOGIN_USERNAME = "user8";
     public static final String LOGIN_PASSWORD = "user8";
+    public static final String USER_USERNAME = "MashaMasha26";
+    public static final String USER_PASSWORD = "MashaMasha2026";
 
     public static Faker faker = new Faker();
 
     public static String
-            username = faker.name().firstName(),
+            username = faker.name().firstName()+ faker.name().lastName(),
             password = faker.regexify("[A-Za-z0-9]{8}"),
             wrongPassword = password + "1",
             tooLongPassword = "a".repeat(129),
-            firstName = faker.name().firstName(),
-            lastName = faker.name().lastName(),
-            email = faker.internet().emailAddress();
+            firstName = faker.name().firstName();
 }
