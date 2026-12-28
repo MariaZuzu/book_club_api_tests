@@ -1,5 +1,5 @@
 # Проект по автоматизации тестирования API для сайта [book-club.qa.guru](https://book-club.qa.guru/)
-<p align="center"><a href="https://book-club.qa.guru/"><img src="/logo/QA-Guru-Logo-White-Temp.svg" align="center"  height="150"  alt="book-club.qa.guru"/></a></p>
+<p align="center"><a href="https://book-club.qa.guru/"><img src="/media/logo/QA-Guru-Logo-White-Temp.svg" align="center"  height="150"  alt="book-club.qa.guru"/></a></p>
 
 > book-club.qa.guru - сервис, предоставляющий публичный API для практики тестирования и разработки
 
@@ -20,17 +20,17 @@
 ## Технологии и инструменты:
 
 <div align="center">
-<a href="https://www.jetbrains.com/idea/"><img alt="InteliJ IDEA" height="50" src="images/icons/IntelliJ_IDEA.png" width="50"/></a>
-<a href="https://github.com/"><img alt="GitHub" height="50" src="images/icons/GitHub.png" width="50"/></a>  
-<a href="https://www.java.com/"><img alt="Java" height="50" src="images/icons/Java_logo.png" width="50"/></a>
-<a href="https://gradle.org/"><img alt="Gradle" height="50" src="images/icons/Gradle.png" width="50"/></a>  
-<a href="https://junit.org/junit5/"><img alt="JUnit 5" height="50" src="images/icons/JUnit5.png" width="50"/></a>
-<a href="https://rest-assured.io/"><img alt="RestAssured" height="50" src="images/icons/RestAssured.png" width="50"/></a>
-<a href="https://www.jenkins.io/"><img alt="Jenkins" height="50" src="images/icons/Jenkins.png" width="50"/></a>
-<a href="https://github.com/allure-framework/"><img alt="Allure Report" height="50" src="images/icons/AllureReports.png" width="50"/></a>
-<a href="https://qameta.io/"><img alt="Allure TestOps" height="50" src="images/icons/AllureTestOps.svg" width="50"/></a>
-<a href="https://www.atlassian.com/software/jira"><img alt="Jira" height="50" src="images/icons/Jira.png" width="50"/></a>  
-<a href="https://telegram.org/"><img alt="Telegram" height="50" src="images/icons/Telegram.png" width="50"/></a>
+<a href="https://www.jetbrains.com/idea/"><img alt="InteliJ IDEA" height="50" src="media/images/icons/IntelliJ_IDEA.png" width="50"/></a>
+<a href="https://github.com/"><img alt="GitHub" height="50" src="media/images/icons/GitHub.png" width="50"/></a>  
+<a href="https://www.java.com/"><img alt="Java" height="50" src="media/images/icons/Java_logo.png" width="50"/></a>
+<a href="https://gradle.org/"><img alt="Gradle" height="50" src="media/images/icons/Gradle.png" width="50"/></a>  
+<a href="https://junit.org/junit5/"><img alt="JUnit 5" height="50" src="media/images/icons/JUnit5.png" width="50"/></a>
+<a href="https://rest-assured.io/"><img alt="RestAssured" height="50" src="media/images/icons/RestAssured.png" width="50"/></a>
+<a href="https://www.jenkins.io/"><img alt="Jenkins" height="50" src="media/images/icons/Jenkins.png" width="50"/></a>
+<a href="https://github.com/allure-framework/"><img alt="Allure Report" height="50" src="media/images/icons/AllureReports.png" width="50"/></a>
+<a href="https://qameta.io/"><img alt="Allure TestOps" height="50" src="media/images/icons/AllureTestOps.svg" width="50"/></a>
+<a href="https://www.atlassian.com/software/jira"><img alt="Jira" height="50" src="media/images/icons/Jira.png" width="50"/></a>  
+<a href="https://telegram.org/"><img alt="Telegram" height="50" src="media/images/icons/Telegram.png" width="50"/></a>
 </div>
 
 <p></p>
@@ -81,7 +81,7 @@ gradle clean test
 
 <p align="center">
 
-<img src="images/screenshots/screen1.png">
+<img src="media/images/screenshots/screen1.png">
 
 </p>
 
@@ -96,7 +96,7 @@ gradle clean test
 
 <p align="center">
 
-<img src="images/screenshots/screen2.png">
+<img src="media/images/screenshots/screen2.png">
 
 </p>
 
@@ -106,7 +106,7 @@ gradle clean test
 
 <p align="center">
 
-<img src="images/screenshots/screen3.png">
+<img src="media/images/screenshots/screen3.png">
 
 </p>
 
@@ -119,7 +119,7 @@ gradle clean test
 
 <p align="center">
 
-<img src="images/screenshots/screen4.png">
+<img src="media/images/screenshots/screen4.png">
 
 </p>
 
@@ -132,7 +132,7 @@ gradle clean test
 
 <p align="center">
 
-<img src="images/screenshots/screen5.png">
+<img src="media/images/screenshots/screen5.png">
 
 </p>
 
@@ -148,6 +148,6 @@ gradle clean test
 
 <p align="center">
 
-<img src="images/screenshots/screen6.png" width="400">
+<img src="media/images/screenshots/screen6.png" width="400">
 
 </p>
